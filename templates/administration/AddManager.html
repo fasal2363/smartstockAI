@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manufacter registration</title>
+</head>
+<body>
+    <h1>Add manager</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="name">full name</label><br>
+        <input type="text" name="name" placeholder="name"><br><br>
+
+        <label for="phone">phone</label><br>
+        <input type="text" name="phone" placeholder="phone"><br><br>
+
+        <label for="age">age</label><br>
+        <input type="text">age<br><br>
+
+        <label for="gender">gender</label><br>
+        <input type="text" name="gender"><br><br>
+
+        <label for="qualification">qualification</label><br>
+        <input type="text" name="qualification"><br><br>
+
+        <label for="cv">cv</label><br>
+        <input type="file" name="cv"><br><br>
+
+        <label for="Password">Password</label><br>
+        <input type="Password" name="password"><br><br>
+
+        <button type="submit">submit</button>
+        <button type="clear">clear</button>
+    </form>
+</body>
+</html>

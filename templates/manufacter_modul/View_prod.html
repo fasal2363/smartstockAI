@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddManageManager</title>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+           <td>MANUFACTUREID</td>
+           <td>productname</td>
+           <td>price</td>
+           <td>quantity</td>
+           <td>discription</td>
+           <td>image</td>
+           <td><a href="/Add_Product">add</a></td>
+        </tr>
+        {% for i in manager %}
+        <tr>
+            <td>{{ i.MANUFACTUREID.name }}</td>
+            <td>{{ i.productname }}</td>
+            <td>{{ i.price }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>{{ i.discription }}</td>
+            <td><a href="{{i.image.url}}">view</a></td>
+
+        {% endfor %}
+    </table>
+</body>
+</html>

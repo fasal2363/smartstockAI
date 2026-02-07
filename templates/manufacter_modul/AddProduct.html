@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manufacter registration</title>
+</head>
+<body>
+    <h1>Add product</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="product name">product name</label><br>
+        <input type="text" name="productname" placeholder="product name"><br><br>
+
+        company
+        <select name="MANUFACTUREID">
+    <option value="">Select Manufacturer</option>
+    {% for i in companies %}
+        <option value="{{ i.id }}">
+            {{ i.name }}
+        </option>
+    {% endfor %}
+</select>
+
+        <label for="price">price</label><br>
+        <input type="price" name="price" placeholder="price"><br><br>
+
+        <label for="quantity">quantity</label><br>
+        <input type="text" name="quantity" placeholder="quantity"><br><br>
+
+        <label for="discription">discription</label><br>
+        <textarea name="discription"></textarea><br><br>
+
+        <label for="product image">product image</label><br>
+        <input type="file" name="image"><br><br>
+
+        <button type="submit">submit</button>
+        <button type="clear">clear</button>
+    </form>
+</html>

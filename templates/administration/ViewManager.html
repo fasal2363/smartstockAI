@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddManageManager</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>name</td>
+            <td>phone</td>
+            <td>age</td>
+            <td>gender</td>
+            <td>qualification</td>
+            <td>CV</td>
+            <td><a href="/AddManager">add manager</a></td>
+        </tr>
+        {% for i in manager %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.phone }}</td>
+            <td>{{ i.age }}</td>
+            <td>{{ i.gender }}</td>
+            <td>{{ i.qualification }}</td>
+            <td><a href="{{i.cv.url}}">view</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

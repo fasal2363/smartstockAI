@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view comlaint</title>
+</head>
+<body>
+    <div align="center">
+            <table border="1">
+        <tr>
+            <th>product name</th>
+            <th>user</th>
+            <th>complaint</th>
+
+        </tr>
+        {% for i in viewcomplaint %}
+        <tr>
+            <td>{{ i.PRODUCTID.productname }}</td>
+            <td>{{ i.USERID.name }}</td>
+            <td>{{ i.complaint }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <input type="button" value="replay"align="center">
+    </div>
+</body>
+</html>

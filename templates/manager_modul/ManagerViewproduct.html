@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddManageManager</title>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+           <td>MANUFACTUREID</td>
+           <td>productname</td>
+           <td>price</td>
+           <td>quantity</td>
+           <td>discription</td>
+           <td>image</td>
+           <td>status</td>
+           <td>Action</td>
+        </tr>
+        {% for i in manager %}
+        <tr>
+            <td>{{ i.MANUFACTUREID.name }}</td>
+            <td>{{ i.productname }}</td>
+            <td>{{ i.price }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>{{ i.discription }}</td>
+        
+            <td><a href="{{i.image.url}}">view</a></td>
+            <td>{{i.status}}</td>
+            {% if i.quantity > 0 %}
+            <td>
+                <form method="post" action="/ReqProd">
+                    {% csrf_token %}
+                    <input type="hidden" name="pid" value="{{ i.id }}">
+                    <input type="number" name="quantity" min="1" required>
+                    <button type="submit">request</button>
+                </form>
+            </td>
+            {% else %}
+            <td>Out Of Stock</td>
+            {% endif %}
+            {% endfor %}
+    </table>
+</body>
+</html>

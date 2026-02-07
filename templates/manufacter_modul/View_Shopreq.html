@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View shop request</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>MANAGERID</th>
+            <th>PRODUCTID</th>
+            <th>quantity</th>
+            <th>date</th>
+            <th>status</th>
+            <th>action</th>
+        </tr>
+        {% for i in shopreq %}
+        <tr>
+            <td>{{ i.MANAGERID.name }}</td>
+            <td>{{ i.PRODUCTID.productname }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.status }}</td>
+            <td>
+                {% if i.status == "accept" %}
+                <a href="RejectProdReq/{{i.id}}"><button>reject</button></a>
+                {% elif i.status == "Reject" %}
+                <a href="AcceptProdReq/{{i.id}}"><button>approve</button></a>
+                {% else %}
+                <a href="AcceptProdReq/{{i.id}}"><button>approve</button></a>
+                <a href="RejectProdReq/{{i.id}}"><button>reject</button></a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

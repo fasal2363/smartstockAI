@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manufacter registration</title>
+</head>
+<body>
+    <h1>manufactur registration</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="manufactur name">compny name</label><br>
+        <input type="text" name="name" placeholder="company name"><br><br>
+
+        <label for="password">password</label><br>
+        <input type="password" name="password" placeholder="enter your password"><br><br>
+
+        <label for="phone no">phone</label><br>
+        <input type="text" name="phone" placeholder="phone"><br><br>
+
+        <label for="address">address</label><br>
+        <textarea name="address"></textarea><br><br>
+
+        <label for="company image">company image</label><br>
+        <input type="file" name="image" placeholder="phone"><br><br>
+
+        <button type="submit">register</button>
+        <button type="clear">clear</button>
+    </form>
+</html>

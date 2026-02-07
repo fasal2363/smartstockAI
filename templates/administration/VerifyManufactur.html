@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VerifyManufactur</title>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <td>company_name</td>
+            <td>phone_no</td>
+            <td>address</td>
+            <td>image</td>
+        </tr>
+        {% for i in manufactur %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.phone }}</td>
+            <td>{{ i.address }}</td>
+            <td>{{ i.image }}</td>
+            <td>
+                {% if i.LOGINID.usertype == "pending" %}
+                <a href="Approvemanufacture/{{ i.LOGINID.id }}">
+                    approve
+                </a>
+                <a href="Rejectmanufacture/{{ i.LOGINID.id }}">
+                    reject
+                </a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Order Details</h1>
+    <table border="1">
+        <tr>
+            <th>product name</th>
+            <th>price</th>
+            <th>quantity</th>
+        </tr>
+        {% for i in userorder %}
+        <tr>
+            <td>{{i.PRODUCTREQID.PRODUCTID.productname}}</td>
+            <td>{{i.retail_price}}</td>
+            <td>{{i.quantity}}</td>
+        </tr>
+        {% endfor %}</body>
+</html>

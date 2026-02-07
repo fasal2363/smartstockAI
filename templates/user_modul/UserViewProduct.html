@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User View Products</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Available Products</h3>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Image</th>
+                            <th>Available Qty</th>
+                            <th>Price</th>
+                            <th>Order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in userproduct %}
+                        <tr>
+                            <!-- Product Name -->
+                            <td class="fw-semibold">
+                                {{ i.PRODUCTREQID.PRODUCTID.productname }}
+                            </td>
+
+                            <!-- Product Image -->
+                            <td>
+                                <img src="{{ i.PRODUCTREQID.PRODUCTID.image.url }}"
+                                     alt="product image"
+                                     class="img-thumbnail"
+                                     style="width:80px; height:80px; object-fit:cover;">
+                            </td>
+
+                            <!-- Quantity -->
+                            <td>
+                                {{ i.quantity }}
+                            </td>
+
+                            <!-- Price -->
+                            <td class="fw-bold text-success">
+                                ₹ {{ i.retail_price }}
+                            </td>
+
+                            <!-- Order Button -->
+                            <td>
+                                <button
+                                    class="btn btn-outline-success btn-sm px-3"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#orderModal"
+                                    data-id="{{ i.id }}"
+                                    data-price="{{ i.retail_price }}">
+                                    Order
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-muted py-4">
+                                No products available
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 🛒 ORDER MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" id="orderForm" class="w-100">
+            {% csrf_token %}
+            <div class="modal-content border-0 shadow-lg">
+
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Place Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price (per unit)</label>
+                        <input type="text"
+                               class="form-control"
+                               id="orderPrice"
+                               readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Quantity</label>
+                        <input type="number"
+                               class="form-control"
+                               name="quantity"
+                               min="1"
+                               required>
+                    </div>
+                </div>
+
+                <div class="modal-footer px-4 pb-4">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-success px-4">
+                        Confirm Order
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const orderModal = document.getElementById('orderModal');
+
+    orderModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const productId = button.getAttribute('data-id');
+        const price = button.getAttribute('data-price');
+
+        document.getElementById('orderPrice').value = '₹ ' + price;
+        document.getElementById('orderForm').action =
+            `/PlaceOrder/${productId}/`;
+    });
+</script>
+</body>
+</html>
